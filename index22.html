@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>爪尺/丹しモモ — Arizona Clan CODM Hub</title>
+<meta name="description" content="Official website of 爪尺/丹しモモ from Clan Arizona. CODM Knowledge Base, weapon loadouts, attachments, gallery, and interactive AI Chatbot." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#030308;
+    --bg-card:rgba(15, 15, 26, 0.75);
+    --glass:rgba(255,255,255,.03);
+    --glass-border:rgba(0, 240, 255, 0.15);
+    --neon-blue:#00f0ff;
+    --neon-red:#ff0055;
+    --neon-purple:#9d00ff;
+    --gold:#ffcc00;
+    --text:#eef0f7;
+    --text-dim:#9497ab;
+    --font-display:'Orbitron', sans-serif;
+    --font-head:'Rajdhani', sans-serif;
+    --font-body:'Poppins', sans-serif;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    overflow-x:hidden;
+    line-height:1.65;
+    cursor:default;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;}
+  ::selection{background:var(--neon-red);color:#fff;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--neon-blue),var(--neon-purple));border-radius:10px;}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--neon-blue);
+    display:inline-block;
+    margin-bottom:12px;
+  }
+  .eyebrow::before{content:"◈ ";color:var(--neon-red);}
+  .section-title{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(28px,4vw,46px);
+    text-transform:uppercase;
+    line-height:1.1;
+  }
+  .section-title em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--neon-blue),var(--neon-red));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .section-sub{color:var(--text-dim);max-width:600px;margin-top:12px;font-size:15px;}
+  .section-head{margin-bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;}
+  section{position:relative;padding:100px 0;}
+
+  #particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45;}
+
+  #scroll-progress{
+    position:fixed;top:0;left:0;height:3px;
+    background:linear-gradient(90deg,var(--neon-blue),var(--neon-red),var(--gold));
+    z-index:1000;width:0%;
+  }
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    background:rgba(3,3,8,.85);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--glass-border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1280px;margin:0 auto;}
+  .logo{font-family:var(--font-display);font-weight:900;font-size:18px;letter-spacing:.05em;}
+  .logo span{background:linear-gradient(90deg,var(--neon-blue),var(--neon-red));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .nav-links{display:flex;gap:24px;list-style:none;}
+  .nav-links a{
+    font-family:var(--font-head);font-weight:700;font-size:15px;letter-spacing:.05em;
+    color:var(--text-dim);text-transform:uppercase;transition:color .25s ease;
+  }
+  .nav-links a:hover{color:var(--neon-blue);}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;
+    font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:12px 26px;border-radius:50px;
+    border:1px solid transparent;cursor:pointer;transition:all .3s ease;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--neon-blue),#0077ff);color:#000;box-shadow:0 0 20px rgba(0,240,255,.3);}
+  .btn-primary:hover{box-shadow:0 0 35px rgba(0,240,255,.6);transform:translateY(-2px);}
+
+  /* HERO SECTION */
+  .hero{
+    min-height:92vh;display:flex;align-items:center;padding-top:100px;
+    background:radial-gradient(circle at 50% 30%, rgba(157,0,255,.15), transparent 60%);
+  }
+  .hero-inner{text-align:center;position:relative;z-index:2;}
+  .badge-clan{
+    display:inline-block;padding:8px 20px;border-radius:30px;background:rgba(0,240,255,.1);
+    border:1px solid var(--neon-blue);color:var(--neon-blue);font-family:var(--font-head);
+    font-weight:700;font-size:14px;letter-spacing:.2em;margin-bottom:20px;
+  }
+  .hero h1{
+    font-family:var(--font-display);font-weight:900;font-size:clamp(32px,6vw,70px);
+    line-height:1.05;letter-spacing:-0.02em;
+    background:linear-gradient(180deg,#fff 30%, var(--text-dim));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero h1 span{background:linear-gradient(90deg,var(--neon-blue),var(--neon-red));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-uid{
+    font-family:var(--font-head);font-weight:700;font-size:clamp(16px,2.5vw,24px);
+    color:var(--gold);margin-top:10px;text-transform:uppercase;letter-spacing:.1em;
+  }
+  .hero-sub{font-size:clamp(15px,2vw,17px);color:var(--text-dim);margin:18px auto 0;max-width:650px;}
+
+  /* SLIDER COMPONENT */
+  .slider-controls{display:flex;gap:10px;}
+  .slider-btn{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--glass-border);
+    background:var(--bg-card);color:#fff;font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:all .25s ease;
+  }
+  .slider-btn:hover{background:var(--neon-blue);color:#000;box-shadow:0 0 15px var(--neon-blue);}
+
+  .slider-container{
+    display:flex;gap:20px;overflow-x:auto;scroll-behavior:smooth;
+    padding-bottom:15px;scrollbar-width:none;
+  }
+  .slider-container::-webkit-scrollbar{display:none;}
+  
+  .card-slide{
+    flex:0 0 320px;background:var(--bg-card);border:1px solid var(--glass-border);
+    border-radius:var(--radius);overflow:hidden;transition:all .3s ease;position:relative;
+  }
+  .card-slide:hover{transform:translateY(-6px);border-color:var(--neon-blue);box-shadow:0 10px 30px rgba(0,240,255,.15);}
+  .card-img{width:100%;height:200px;object-fit:cover;border-bottom:1px solid var(--glass-border);}
+  .card-content{padding:20px;}
+  .card-tag{font-family:var(--font-head);font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;}
+  .card-title{font-family:var(--font-head);font-size:18px;font-weight:700;margin:6px 0 10px;}
+  .card-desc{font-size:13px;color:var(--text-dim);margin-bottom:14px;}
+
+  .article-card{flex:0 0 360px;}
+
+  /* CHATBOT SECTION */
+  .chat-box-container{
+    background:var(--bg-card);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    max-width:850px;
+    margin:0 auto;
+    box-shadow:0 10px 40px rgba(0,240,255,.1);
+  }
+  .chat-header{
+    background:linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--font-display);
+    font-weight:700;
+  }
+  .chat-messages{
+    height:420px;
+    overflow-y:auto;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    background:rgba(3, 3, 8, 0.7);
+  }
+  .chat-msg{
+    max-width:85%;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:14px;
+    line-height:1.5;
+    white-space:pre-wrap;
+  }
+  .chat-msg.bot{
+    background:rgba(0, 240, 255, 0.1);
+    border:1px solid var(--neon-blue);
+    align-self:flex-start;
+    border-bottom-left-radius:2px;
+  }
+  .chat-msg.user{
+    background:linear-gradient(90deg, var(--neon-red), #ff4757);
+    color:#fff;
+    align-self:flex-end;
+    border-bottom-right-radius:2px;
+  }
+  .chat-img-embed{
+    margin-top:10px;
+    width:100%;
+    max-width:300px;
+    border-radius:8px;
+    border:1px solid var(--neon-blue);
+    display:block;
+  }
+  .chat-input-area{
+    display:flex;
+    padding:16px;
+    background:var(--bg-card);
+    border-top:1px solid var(--glass-border);
+    gap:12px;
+  }
+  .chat-input-area input{
+    flex:1;
+    padding:12px 18px;
+    border-radius:30px;
+    border:1px solid var(--glass-border);
+    background:rgba(0,0,0,.5);
+    color:#fff;
+    font-family:var(--font-body);
+    outline:none;
+  }
+  .chat-input-area input:focus{
+    border-color:var(--neon-blue);
+  }
+
+  /* VIDEO GRID */
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:24px;}
+  .video-card{background:var(--bg-card);border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden;}
+  .video-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;}
+  .video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+
+  /* SOCIAL LINKS */
+  .social-grid{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:30px;}
+  .social-btn{
+    display:flex;align-items:center;gap:12px;padding:14px 28px;border-radius:50px;
+    background:var(--bg-card);border:1px solid var(--glass-border);font-family:var(--font-head);
+    font-weight:700;font-size:16px;transition:all .3s ease;
+  }
+  .social-btn.insta:hover{border-color:#e1306c;box-shadow:0 0 25px rgba(225,48,108,.4);color:#e1306c;}
+  .social-btn.yt:hover{border-color:#ff0000;box-shadow:0 0 25px rgba(255,0,0,.4);color:#ff0000;}
+
+  /* CONTACT FORM */
+  .contact-box{
+    max-width:650px;margin:0 auto;background:var(--bg-card);
+    border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px;
+  }
+  .form-group{margin-bottom:20px;}
+  .form-group label{display:block;font-family:var(--font-head);font-size:13px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;}
+  .form-control{
+    width:100%;padding:14px;border-radius:10px;border:1px solid var(--glass-border);
+    background:rgba(0,0,0,.4);color:#fff;font-family:var(--font-body);
+  }
+  .form-control:focus{outline:none;border-color:var(--neon-blue);box-shadow:0 0 10px rgba(0,240,255,.2);}
+
+  footer{border-top:1px solid var(--glass-border);padding:40px 0;text-align:center;color:var(--text-dim);font-size:13px;}
+
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    .hero h1{font-size:32px;}
+    .card-slide{flex:0 0 280px;}
+    .article-card{flex:0 0 290px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<canvas id="particle-canvas"></canvas>
+
+<header>
+  <nav class="nav">
+    <a href="#home" class="logo">爪尺/<span>丹しモモ</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#articles">Guides</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#socials">Community</a></li>
+      <li><a href="#chatbot">AI Assistant</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME SECTION -->
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div class="badge-clan" data-aos="fade-down">CLAN: ARIZONA</div>
+      <h1 data-aos="zoom-in">爪尺/<span>丹しモモ</span></h1>
+      <div class="hero-uid" data-aos="fade-up">UID: 6819189026420424705</div>
+      <p class="hero-sub" data-aos="fade-up">Welcome to the official hub of 爪尺/丹しモモ, representing Clan Arizona in Call of Duty: Mobile. Scroll down to explore game knowledge, weapon attachments, gallery, socials, and our interactive AI assistant.</p>
+    </div>
+  </section>
+
+  <!-- ARTICLES & GUIDES -->
+  <section id="articles">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">CODM Strategy & Meta</span>
+          <h2 class="section-title">Guides & <em>Articles</em></h2>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" onclick="slide('article-slider', -350)">❮</button>
+          <button class="slider-btn" onclick="slide('article-slider', 350)">❯</button>
+        </div>
+      </div>
+
+      <div class="slider-container" id="article-slider">
+        <div class="card-slide article-card">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" class="card-img" alt="AK117 Gunsmith">
+          <div class="card-content">
+            <span class="card-tag">Assault Rifle Meta</span>
+            <h3 class="card-title">AK117 Best Attachments</h3>
+            <p class="card-desc">Low recoil, high firing rate setup tailored for aggressive Ranked MP.</p>
+          </div>
+        </div>
+
+        <div class="card-slide article-card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80" class="card-img" alt="DL Q33 Sniper">
+          <div class="card-content">
+            <span class="card-tag">Sniper Tactics</span>
+            <h3 class="card-title">DL Q33 Quick-Scope Setup</h3>
+            <p class="card-desc">Master fast blank-scoping and quick mobility with optimal attachment setups.</p>
+          </div>
+        </div>
+
+        <div class="card-slide article-card">
+          <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80" class="card-img" alt="BR Loadout">
+          <div class="card-content">
+            <span class="card-tag">Battle Royale</span>
+            <h3 class="card-title">BR Class & Weapon Loadouts</h3>
+            <p class="card-desc">Dominating Isolated, Blackout, and Krai using customized drop attachments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION (CHARACTERS & GUNS ONLY) -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">CODM Showcase</span>
+          <h2 class="section-title">Characters & <em>Guns Gallery</em></h2>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" onclick="slide('gallery-slider', -350)">❮</button>
+          <button class="slider-btn" onclick="slide('gallery-slider', 350)">❯</button>
+        </div>
+      </div>
+
+      <div class="slider-container" id="gallery-slider">
+        <div class="card-slide">
+          <img src="https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Tactical Operator">
+          <div class="card-content"><h4 class="card-title">Ghost & Urban Operators</h4><p class="card-desc">Legendary character skins.</p></div>
+        </div>
+        <div class="card-slide">
+          <img src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Custom Rifle">
+          <div class="card-content"><h4 class="card-title">Assault Rifle Arsenal</h4><p class="card-desc">AK117, M4 & Kilo 141 Meta builds.</p></div>
+        </div>
+        <div class="card-slide">
+          <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Sniper Rifle">
+          <div class="card-content"><h4 class="card-title">High-Caliber Snipers</h4><p class="card-desc">DL Q33 & Locus precision rifles.</p></div>
+        </div>
+        <div class="card-slide">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Cyberpunk Soldier">
+          <div class="card-content"><h4 class="card-title">Mythic Operator Skins</h4><p class="card-desc">Futuristic combat attire.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY & SOCIALS -->
+  <section id="socials">
+    <div class="wrap" style="text-align:center;">
+      <span class="eyebrow">Official Handles</span>
+      <h2 class="section-title">Connect & <em>Follow</em></h2>
+      <p class="section-sub" style="margin: 0 auto 20px;">Catch live streams, gameplay highlights, and community updates.</p>
+      <div class="social-grid">
+        <a href="http://www.youtube.com/@YaswanthAvirneni" target="_blank" class="social-btn yt">
+          ▶ YouTube Channel
+        </a>
+        <a href="https://www.instagram.com/yaswanthavirneni/#" target="_blank" class="social-btn insta">
+          📷 Instagram Profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED VIDEOS -->
+  <section id="videos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Watch Highlights</span>
+          <h2 class="section-title">Featured <em>Gameplay</em></h2>
+        </div>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/v1fCJEnur4Q" title="CODM Gameplay 1" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/XkJHaF4syMs" title="CODM Gameplay 2" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI CHATBOT SECTION -->
+  <section id="chatbot">
+    <div class="wrap">
+      <div class="section-head" style="justify-content:center;text-align:center;">
+        <div>
+          <span class="eyebrow">Interactive Assistant</span>
+          <h2 class="section-title">CODM <em>Master Chatbot</em></h2>
+        </div>
+      </div>
+      <div class="chat-box-container" data-aos="fade-up">
+        <div class="chat-header">
+          <span>🎮 Arizona Clan AI Assistant</span>
+          <span style="font-size:12px;color:var(--neon-blue);">● Online</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg bot">Welcome to our family</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="userInput" placeholder="Ask anything about CODM, guns, or characters..." onkeypress="handleChatKey(event)">
+          <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM SECTION -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div style="text-align:center;margin-bottom:25px;">
+          <span class="eyebrow">Direct Contact</span>
+          <h2 class="section-title">Reach Out To <em>爪尺/丹しモモ</em></h2>
+          <p style="font-size:13px;color:var(--text-dim);margin-top:6px;">Email: <strong>yaswanthcodm@gmail.com</strong></p>
+        </div>
+        <form action="mailto:yaswanthcodm@gmail.com" method="post" enctype="text/plain">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="Sender Name" class="form-control" required placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" name="Sender Email" class="form-control" required placeholder="Enter your email">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea name="Message" class="form-control" rows="4" required placeholder="Type your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Email</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 爪尺/丹しモモ (UID: 6819189026420424705) — Clan Arizona. Call of Duty: Mobile is a registered trademark of Activision.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+
+  function slide(elementId, distance) {
+    const container = document.getElementById(elementId);
+    container.scrollBy({ left: distance, behavior: 'smooth' });
+  }
+
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('scroll-progress').style.width = pct + '%';
+  });
+
+  // Particle Canvas Background
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < 50; i++){
+    particles.push({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: Math.random()*1.5+0.5, dx:(Math.random()-0.5)*0.3, dy:(Math.random()-0.5)*0.3,
+      c: '#00f0ff'
+    });
+  }
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.c; ctx.globalAlpha = 0.5; ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // CHATBOT ENGINE WITH CHARACTER & GUN IMAGES
+  const characterImages = [
+    "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80"
+  ];
+
+  const gunImages = [
+    "https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80"
+  ];
+
+  function sendChatMessage() {
+    const input = document.getElementById("userInput");
+    const query = input.value.trim();
+    if (!query) return;
+
+    appendMsg(query, "user");
+    input.value = "";
+
+    setTimeout(() => {
+      const response = generateBotResponse(query.toLowerCase());
+      appendMsg(response.text, "bot", response.image);
+    }, 300);
+  }
+
+  function handleChatKey(e) {
+    if (e.key === "Enter") sendChatMessage();
+  }
+
+  function appendMsg(text, sender, imageUrl = null) {
+    const box = document.getElementById("chatMessages");
+    const msg = document.createElement("div");
+    msg.className = `chat-msg ${sender}`;
+    msg.innerText = text;
+
+    if (imageUrl) {
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.className = "chat-img-embed";
+      img.alt = "CODM Visual";
+      msg.appendChild(img);
+    }
+
+    box.appendChild(msg);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function generateBotResponse(q) {
+    // Character Requests
+    if (q.includes("character") || q.includes("operator") || q.includes("skin") || q.includes("ghost") || q.includes("urban")) {
+      const randomCharImg = characterImages[Math.floor(Math.random() * characterImages.length)];
+      return {
+        text: "👤 CODM Character Showcase:\nHere is a preview of a top-tier operator skin in Call of Duty: Mobile!",
+        image: randomCharImg
+      };
+    }
+
+    // Gun & Weapon Requests
+    if (q.includes("gun") || q.includes("weapon") || q.includes("rifle") || q.includes("sniper") || q.includes("attachment") || q.includes("loadout") || q.includes("ak117") || q.includes("dlq")) {
+      const randomGunImg = gunImages[Math.floor(Math.random() * gunImages.length)];
+      return {
+        text: "🔫 CODM Weapon Arsenal:\n\n1. AK117 (Aggressive AR):\n   - Muzzle: Tactical Suppressor\n   - Barrel: OWC Marksman\n   - Stock: No Stock\n   - Laser: OWC Laser - Tactical\n   - Ammo: 40 Round Extended Mag\n\n2. DL Q33 (Quick-Scope Sniper):\n   - Barrel: MIP Light\n   - Stock: YKM Combat Stock\n   - Perk: FMJ\n   - Laser: OWC Laser - Tactical\n   - Ammo: Fast Mag",
+        image: randomGunImg
+      };
+    }
+
+    // Player / Clan / Gameplay Info
+    if (q.includes("gameplay") || q.includes("best play") || q.includes("highlight")) {
+      return {
+        text: "🔥 爪尺/丹しモモ's Best Gameplay Highlights:\n• Legendary Ranked 1v5 Clutch in Search & Destroy using DL Q33 quick-scopes.\n• 30+ Kills BR Victory in Isolated with aggressive AK117 mobility.",
+        image: characterImages[0]
+      };
+    }
+
+    if (q.includes("name") || q.includes("who is") || q.includes("uid") || q.includes("alex") || q.includes("yaswanth")) {
+      return {
+        text: "Operator Tag: 爪尺/丹しモモ\nReal Name: Yaswanth\nUID: 6819189026420424705\nClan: Arizona",
+        image: null
+      };
+    }
+
+    // Fallback Answers (Selects a random CODM gun or character response)
+    const pickChar = Math.random() > 0.5;
+    const randomImg = pickChar 
+      ? characterImages[Math.floor(Math.random() * characterImages.length)] 
+      : gunImages[Math.floor(Math.random() * gunImages.length)];
+
+    return {
+      text: pickChar 
+        ? "⚡ CODM Operator Intel: High-level Ranked play relies heavily on high-mobility character setups and lightweight movement perks!" 
+        : "🎯 CODM Weapon Intel: Monolithic Suppressor and Granulated Grip Tape provide maximum control and range for high-rank lobbies!",
+      image: randomImg
+    };
+  }
+</script>
+
+</body>
+</html>
